@@ -1,0 +1,27 @@
+version: '3.8'
+services:
+  auth:
+    build: ./AuthService
+    ports:
+      - "5001:80"
+    depends_on:
+      - mongo
+
+  order:
+    build: ./OrderService
+    ports:
+      - "5002:80"
+    depends_on:
+      - mongo
+
+  payment:
+    build: ./PaymentService
+    ports:
+      - "5003:80"
+    depends_on:
+      - mongo
+
+  mongo:
+    image: mongo:6
+    ports:
+      - "27017:27017"
